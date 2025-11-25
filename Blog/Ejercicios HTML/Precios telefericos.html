@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 300px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        .nom{
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        button{
+            width: 150px;
+            margin-left: 75px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Precios Teleferico Rojo (Individual)</h1>
+        <label>Nombre:</label>
+        <input type="text" id="nombre" class="nom" required><br><br>
+        <b>Tipo de Viaje</b><br>
+        <label><input type="radio" name="viaje" value="Corto">Corto (1 Estacion) --- 3Bs.</label><br>
+        <label><input type="radio" name="viaje" value="Largo">Largo (+2 Estaciones) --- 5Bs.</label><br>
+        <label><input type="radio" name="viaje" value="Completo">Completo (Todas las Estaciones) --- 11Bs.</label><br>
+
+        <b>Usted es:</b><br>
+        <select id="tipo">
+            <option value="Nada">Eliga una Opcion</option>
+            <option value="Estudiante">Estudiante</option>
+            <option value="Mayor de Edad">Mayor de Edad</option>
+            <option value="Discapacitado">Discapacitado</option>
+            <option value="Normal">Ninguna de las Anteriores</option>
+        </select><br><br>
+        <button type="button" onclick="calcular()">Calcular</button><br>
+        <button type="clear">Limpiar</button><br><br>
+        <textarea id="resul" rows="15" cols="50" readonly></textarea>
+    </form>
+    </center>
+    <script>
+        function calcular(){
+            let nombre=document.getElementById("nombre").value;
+            const v=document.getElementsByName("viaje");
+            const resultado=document.getElementById("resul")
+            let viaje="";
+            for(v2 of v){
+                if(v2.checked){
+                    viaje=v2.value;
+                    break;
+                }
+            }
+            tipo=document.getElementById("tipo").value
+            
+            if(viaje=="Corto"){
+                precio=3}
+            else if(viaje=="Largo"){
+                precio=5}
+            else{
+                precio=11}
+
+            if(tipo=="Nada"){
+                resul="No se Eligio una Opcion"}
+
+            else if(tipo=="Estudiante" || tipo=="Mayor de Edad" || tipo=="Discapacitado"){
+                resul=precio/2
+                resultado.innerHTML=`Nombre: ${nombre} 
+                \nTipo de Viaje: ${viaje} 
+                \nUsted es: ${tipo} 
+                \n 
+                \nTiene un Descuento del 50%! 
+                \nPrecio Original: ${precio} Bs.
+                \nPrecio Final: ${resul} Bs.`}
+
+            else{
+                resul=precio
+                resultado.innerHTML=`Nombre: ${nombre} 
+                \nTipo de Viaje: ${viaje} 
+                \nUsted es: ${tipo} 
+                \nTotal a pagar: ${resul} Bs.`
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        input{
+            display: flex;
+            align-items: center;
+            margin-left: 35px;
+            width: 175px;
+            text-align: center;
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Calculadora de Raices Reales</h1>
+        <label>Coeficiente a:</label>
+        <input type="number" id="a" required><br>
+        <label>Coeficiente b:</label>
+        <input type="number" id="b" required><br>
+        <label>Coeficiente c:</label>
+        <input type="number" id="c" required><br>
+        <button type="button" onclick="calcular()">Calcular raices</button><br>
+        <button type="reset">Limpiar</button><br>
+        <label>Raiz x1</label>
+        <input type="number" id="r1" readonly><br>
+        <label>Raiz x2</label>
+        <input type="number" id="r2" readonly>
+    </form>
+    </center>
+    <script>
+        function calcular(){
+            let a=document.getElementById("a").value
+            let b=document.getElementById("b").value
+            let c=document.getElementById("c").value
+
+            raiz1=-(-b+(Math.sqrt(b**2-4*a*c)))/(2*a)
+            raiz2=-(-b-(Math.sqrt(b**2-4*a*c)))/(2*a)
+            
+            document.getElementById("r1").value=raiz1
+            document.getElementById("r2").value=raiz2
+        }
+    </script>
+</body>
+</html>

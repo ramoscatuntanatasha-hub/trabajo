@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+        .num{
+            width: 180px;
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Calculadora Basica+</h1>
+        <label>Primer Numero:</label><br>
+        <input type="number" id="num1" class="num" required><br>
+        <label>Segundo Numero:</label><br>
+        <input type="number" id="num2" class="num" required><br>
+        <h3>Operaciones Disponibles:</h3>
+        <b>Basicas:</b><br>
+        <label><input type="radio" name="operacion" value="Suma">Suma</label>
+        <label><input type="radio" name="operacion" value="Resta">Resta</label>
+        <label><input type="radio" name="operacion" value="Multiplicacion">Multiplicacion</label>
+        <label><input type="radio" name="operacion" value="Division">Division</label>
+        <label><input type="radio" name="operacion" value="Division Entera">Division Entera</label><br>
+        <label><input type="radio" name="operacion" value="Modulo">Modulo</label>
+        <label><input type="radio" name="operacion" value="Potencia">Potencia</label><br><br>
+
+        <b>De un solo Numero: (Solo se usara el Primer Valor)</b><br>
+        <label><input type="radio" name="operacion" value="Raiz Cuadrada">Raiz Cuadrada</label>
+        <label><input type="radio" name="operacion" value="Raiz Cubica">Raiz Cubica</label>
+        <label><input type="radio" name="operacion" value="Factorial">Factorial</label><br><br>
+
+        <button type="button" onclick="calcular()">Calcular</button><br>
+        <button type="clear">Limpiar</button><br><br>
+
+        <textarea rows="5" cols="40" id="resul"></textarea>
+    </form>
+    </center>
+    <script>
+        function calcular(){
+            num1=parseFloat(document.getElementById("num1").value)
+            num2=parseFloat(document.getElementById("num2").value)
+            const op=document.getElementsByName("operacion")
+            const resultado=document.getElementById("resul")
+            let operacion="";
+            for(ope of op){
+                if(ope.checked){
+                    operacion=ope.value;
+                    break;
+                }
+            }
+            if(operacion=="Suma"){
+                resul=num1+num2}
+
+            else if(operacion=="Resta"){
+                resul=num1-num2}
+
+            else if(operacion=="Multiplicacion"){
+                resul=num1*num2}
+
+            else if(operacion=="Division"){
+                if (num2==0){
+                    resul="Division Entre Cero"}
+                else{
+                    resul=num1/num2}}
+
+            else if(operacion=="Division Entera"){
+                if (num2==0){
+                    resul="Division Entre Cero"}
+                else{
+                    resul=Math.trunc(num1/num2)}}
+
+            else if(operacion=="Modulo"){
+                resul=num1%num2}
+
+            else if(operacion=="Potencia"){
+                resul=num1**num2}
+
+            else if(operacion=="Raiz Cuadrada"){
+                resul=Math.sqrt(num1)}
+
+            else if(operacion=="Raiz Cubica"){
+                resul=num1**(1/3)}
+
+            else if(operacion=="Factorial"){
+                f=1
+                for(n=1;n<=num1;n++){
+                    f=f*n}
+            resul=f
+            }
+            resultado.innerHTML=`Resultados: \nOperacion Elegida: ${operacion} \nResultado: ${resul}`
+        }
+    </script>
+
+</body>
+</html>

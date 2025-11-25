@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        input{
+            display: flex;
+            align-items: center;
+            margin-left: 35px;
+            width: 175px;
+            text-align: center;
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+        select{
+            text-align: center;
+            width: 180px;
+            margin-left: 38px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Calculadora Basica</h1>
+        <label>Numero 1:</label>
+        <input type="number" id="num1" required><br>
+        <label>Operacion</label>
+        <select id="operacion">
+            <option value="Suma">Suma ( + )</option>
+            <option value="Resta">Resta ( - )</option>
+            <option value="Multiplicacion">Multiplicacion ( * )</option>
+            <option value="Division">Division ( / )</option>
+            <option value="Division2">Division Entera ( // )</option>
+            <option value="Mod">Modulo ( % )</option>
+            <option value="Potencia">Potencia ( ^ )</option>
+        </select><br>
+        <label>Numero 2:</label>
+        <input type="number" id="num2" required><br>
+        <button type="button" onclick="operar()">Calcular</button><br>
+        <button type="reset">Limpiar</button><br>
+        <b><p id="resultado">Resultado: </p></b>
+    </form>
+    </center>
+    <script>
+        function operar(){
+            let num1=parseInt(document.getElementById("num1").value)
+            let num2=parseInt(document.getElementById("num2").value)
+            op=document.getElementById("operacion").value
+            const resultado=document.getElementById("resultado")
+            if(op=="Suma"){
+                resul=num1+num2}
+
+            else if(op=="Resta"){
+                resul=num1-num2}
+
+            else if(op=="Multiplicacion"){
+                resul=num1*num2}
+
+            else if(op=="Division"){
+                if (num2==0){
+                    resul="Division Entre Cero"}
+                else{
+                    resul=num1/num2}}
+
+            else if(op=="Division2"){
+                if (num2==0){
+                    resul="Division Entre Cero"}
+                else{
+                    resul=Math.trunc(num1/num2)}}
+
+            else if(op=="Mod"){
+                resul=(num1%num2)}
+
+            else if(op=="Potencia"){
+                resul=num1**num2}
+
+            resultado.innerHTML=("<b>Resultado: "+resul+"</b>")
+        }
+    </script>
+</body>
+</html>

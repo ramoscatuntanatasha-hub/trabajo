@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        input{
+            display: flex;
+            align-items: center;
+            margin-left: 35px;
+            width: 175px;
+            text-align: center;
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Factorial de un Numero</h1>
+        <label>Numero:</label>
+        <input type="number" id="num" required><br>
+        <label>Factorial</label>
+        <input type="number" id="fact" readonly><br>
+        <button type="button" onclick="factorial()">Calcular</button><br>
+        <button type="reset">Limpiar</button>
+    </form>
+    </center>
+    <script>
+        function factorial(){
+            n=document.getElementById("num").value
+            f=1
+            for(i=1;i<=n;i++){
+                f=f*i
+            }
+            document.getElementById("fact").value=f
+        }
+    </script>
+</body>
+</html>

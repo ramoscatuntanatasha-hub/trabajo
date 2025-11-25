@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        input{
+            display: flex;
+            align-items: center;
+            margin-left: 35px;
+            width: 175px;
+            text-align: center;
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Area y Volumen de una Esfera</h1>
+        <label>Radio:</label>
+        <input type="number" id="radio" required><br>
+        <label>Area</label>
+        <input type="number" id="area" readonly><br>
+        <label>Volumen:</label>
+        <input type="number" id="volumen" readonly><br>
+        <button type="button" onclick="calcular()">Calcular</button><br>
+        <button type="reset">Limpiar</button>
+        <p id="mensaje"></p>
+    </form>
+    </center>
+    <script>
+        function calcular(){
+            let radio=document.getElementById("radio").value
+            const mensaje=document.getElementById("mensaje")
+            area=4*Math.PI*radio**2
+            volumen=(4/3)*Math.PI*radio**3
+            
+            if(radio>0){
+                document.getElementById("area").value=area
+                document.getElementById("volumen").value=volumen
+                mensaje.innerHTML=""
+            }
+            else{
+                mensaje.innerHTML="Radio incorrecto"
+            }
+        }
+    </script>
+</body>
+</html>
