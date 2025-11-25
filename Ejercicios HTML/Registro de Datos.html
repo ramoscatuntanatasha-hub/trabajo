@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Registro de Datos</h1>
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required><br>
+        <label>CI:</label>
+        <input type="number" id="ci" required><br>
+        <b><label>Sexo:</label></b><br>
+        <label><input type="radio" name="sexo" value="Femenino">Femenino</label>
+        <label><input type="radio" name="sexo" value="Masculino">Masculino</label><br>
+        <select id="estadocivil">
+            <option value="No Seleccionado">Estado Civil</option>
+            <option value="Soltero">Soltero</option>
+            <option value="Casado">Casado</option>
+            <option value="Viudo">Viudo</option>
+            <option value="Divorciado">Divorciado</option>
+        </select><br>
+        <button type="button" onclick="registro()">Registrar</button><br>
+        <button type="reset">Limpiar</button><br><br>
+        <textarea id="resul" rows="10" cols="40"></textarea>
+    </form>
+    </center>
+    <script>
+        function registro(){
+            nombre=document.getElementById("nombre").value
+            ci=document.getElementById("ci").value
+            estado=document.getElementById("estadocivil").value
+            const resultado=document.getElementById("resul")
+            const sexo=document.getElementsByName("sexo")
+
+            let genero=""
+            for(gen of sexo){
+                if(gen.checked){
+                    genero=gen.value;
+                    break;
+                }
+            }
+            resultado.innerHTML=`Nombre: ${nombre} 
+            \nC.I: ${ci} 
+            \nSexo: ${genero} 
+            \nEstado Civil: ${estado}`
+        }
+    </script>
+</body>
+</html>

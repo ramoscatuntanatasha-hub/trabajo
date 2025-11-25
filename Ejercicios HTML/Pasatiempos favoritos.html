@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Pasatiempos Favoritos</h1>
+        <p><b>Selecciona tus pasatiempos favoritos</b></p>
+        <label><input type="checkbox" name="pasatiempo" value="Hacer Deporte">Hacer Deporte</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Escuchar Musica">Escuchar Musica</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Leer libros">Leer libros</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Bailar">Bailar</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Ver Peliculas">Ver Peliculas</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Jugar videojuegos">Jugar videojuegos</label><br>
+        <label><input type="checkbox" name="pasatiempo" value="Cantar">Cantar</label><br>
+        <button type="button" onclick="registrar()">Aceptar</button><br>
+        <button type="reset">Limpiar</button><br><br>
+        <textarea  id="resul" rows="10" cols="30" placeholder="Aqui aparecerar tus Pasatiempos"></textarea>
+    </form>
+    </center>
+    <script>
+        function registrar(){
+            let pasatiempo=document.getElementsByName("pasatiempo")
+            let sel="";
+            
+            for(pas of pasatiempo){
+                if(pas.checked){
+                    sel+=pas.value+"\n"
+                }
+            }
+            document.getElementById("resul").value=sel
+        }
+    </script>
+</body>
+</html>

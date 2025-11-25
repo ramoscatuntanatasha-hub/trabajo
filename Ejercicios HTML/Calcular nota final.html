@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form{
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            flex-direction: column;
+            
+            padding: 10px;
+            border: 0px solid black;
+            border-radius: 5px;
+            width: 250px;
+            box-shadow: 0 0 10px 0 rgb(128, 128, 128);
+        }
+        input{
+            display: flex;
+            align-items: center;
+            margin-left: 35px;
+            width: 175px;
+            text-align: center;
+        }
+        button{
+            width: 120px;
+            margin-left: 65px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <form>
+        <h1>Calcula Nota Final</h1>
+        <label>Nombre:</label>
+        <input type="text" required>
+        <h3>Notas:</h3>
+        <label>Primer Bimestre</label>
+        <input type="number" id="nota1" required><br>
+        <label>Segundo Bimestre</label>
+        <input type="number" id="nota2" required><br>
+        <label>Tercer Bimestre</label>
+        <input type="number" id="nota3" required><br>
+        <label>Cuarto Bimestre</label>
+        <input type="number" id="nota4" required><br>
+        <button type="button" onclick="calcular()">Calcular</button>
+        <button type="reset">Borrar</button><br>
+        <label>Nota Final:</label>
+        <input type="number" id="notafinal" readonly>
+        <p id="aprobo"></p>
+    </form>
+    </center>
+    <script>
+        function calcular(){
+            let n1=parseInt(document.getElementById("nota1").value)
+            let n2=parseInt(document.getElementById("nota2").value)
+            let n3=parseInt(document.getElementById("nota3").value)
+            let n4=parseInt(document.getElementById("nota4").value)
+            const APR=document.getElementById("aprobo")
+
+            suma=n1+n2+n3+n4
+            prom=suma/4
+            document.getElementById("notafinal").value=prom
+            
+            if(prom>=61){
+                APR.innerHTML="Aprobo"
+            }
+            else{
+                APR.innerHTML="Reprobo"
+            }
+        }
+    </script>
+</body>
+</html>
